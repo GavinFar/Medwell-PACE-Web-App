@@ -391,6 +391,16 @@ legend {
 }
 .demo-points strong { font-family: var(--font-head); font-size: 1.625rem; color: var(--red); }
 
+/* The phone in the hero */
+.phone { width: 290px; border: 8px solid var(--navy-900); border-radius: 36px; background: var(--surface); overflow: hidden; }
+.phone-top { display: flex; align-items: center; gap: .5rem; padding: 1rem 1.25rem; border-bottom: 1px solid var(--tint-3); font-family: var(--font-head); font-weight: 800; }
+.phone-top img { width: auto; height: 30px; }
+.phone-body { padding: 2.25rem 1.25rem 2.5rem; text-align: center; }
+.phone-body .btn { pointer-events: none; }   /* a picture of a button, not a real one */
+.phone-points { margin: 1.5rem 0; padding: 1rem 0; border: solid var(--tint-3); border-width: 1px 0; }
+.phone-points strong { display: block; font-family: var(--font-head); font-size: 2.25rem; line-height: 1.2; color: var(--red); }
+.phone-points span { font-size: 1rem; color: var(--muted); }
+
 /* Text for screen readers only */
 .sr-only { position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip-path: inset(50%); white-space: nowrap; border: 0; }
 
