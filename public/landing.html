@@ -16,12 +16,13 @@
   <header class="site-header">
     <div class="container">
       <a class="logo" href="landing.html" aria-label="Medwell PACE home">
-        <span class="logo-mark"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.8 5.6a5 5 0 0 0-7.1 0L12 7.3l-1.7-1.7a5 5 0 0 0-7.1 7.1L12 21.5l8.8-8.8a5 5 0 0 0 0-7.1z"/></svg></span>
-        <span>Medwell <span class="logo-pace">PACE</span></span>
+        <img class="logo-img" src="medwell-logo.png" alt="" width="600" height="216">
+        <span class="logo-pace">PACE</span>
       </a>
       <nav class="header-actions" aria-label="Account">
-        <a class="btn btn-secondary btn-small" href="login.html">Log in</a>
-        <a class="btn btn-primary btn-small" href="signup.html">Sign up</a>
+        <a class="btn btn-secondary btn-small" href="login.html" data-guest>Log in</a>
+        <a class="btn btn-primary btn-small" href="signup.html" data-guest>Sign up</a>
+        <a class="btn btn-primary btn-small" href="/account" data-member hidden>My account</a>
       </nav>
     </div>
   </header>
@@ -36,7 +37,8 @@
           <p class="lead">PACE keeps a record of the time you give at community health events. Volunteers get credit, nonprofits can show their reach, and sponsors can see the difference they make.</p>
 
           <div class="hero-actions">
-            <a class="btn btn-primary" href="signup.html">
+            <a class="btn btn-primary" href="/account" data-member hidden>My account</a>
+            <a class="btn btn-primary" href="signup.html" data-guest>
               Create an account
               <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 5l7 7-7 7"/></svg>
             </a>
@@ -52,24 +54,46 @@
 
         <!-- Example of what a volunteer sees after checking in (decorative) -->
         <div class="hero-visual" aria-hidden="true">
-          <div class="demo-card">
-            <span class="pill">Today</span>
-            <p class="demo-title">Community Health Screening</p>
-            <p class="demo-sub">
-              <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7-6.2-7-12a7 7 0 0 1 14 0c0 5.8-7 12-7 12z"/><circle cx="12" cy="9" r="2.5"/></svg>
-              Metro Wellness Pavilion
-            </p>
-            <div class="demo-success">
-              <span class="demo-check"><svg class="icon icon-lg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span>
-              <p class="demo-success-title">You're checked in</p>
-              <p class="demo-success-sub">Thank you for volunteering today</p>
+          <div class="phone">
+            <div class="phone-top">
+              <img src="medwell-logo.png" alt="" width="600" height="216">
+              <span class="logo-pace">PACE</span>
             </div>
-            <div class="demo-points">
-              <span>Points earned</span>
-              <strong>+120</strong>
+            <div class="phone-body">
+              <span class="demo-check"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></span>
+              <p class="demo-success-title">You're checked in</p>
+              <p class="demo-success-sub">Community Health Screening<br>Metro Wellness Pavilion</p>
+              <div class="phone-points">
+                <strong>+120</strong>
+                <span>points earned</span>
+              </div>
+              <span class="btn btn-secondary btn-small">Go to my dashboard</span>
             </div>
           </div>
         </div>
+      </div>
+
+      <!-- What PACE stands for -->
+      <div class="container">
+        <h2 class="sr-only">What PACE stands for</h2>
+        <ul class="pillars">
+          <li class="pillar">
+            <h3><span class="pillar-initial">P</span>erformance</h3>
+            <p>We count what matters: the events you attend, how often you show up, and the milestones you reach.</p>
+          </li>
+          <li class="pillar">
+            <h3><span class="pillar-initial">A</span>ccountability</h3>
+            <p>Every check-in is time-stamped and confirmed at the event, so records are honest and can be trusted.</p>
+          </li>
+          <li class="pillar">
+            <h3><span class="pillar-initial">C</span>ommunity</h3>
+            <p>We bring neighbors, nonprofits and sponsors together to make local health stronger.</p>
+          </li>
+          <li class="pillar">
+            <h3><span class="pillar-initial">E</span>ngagement</h3>
+            <p>We reward people who keep coming back with points and achievements.</p>
+          </li>
+        </ul>
       </div>
     </section>
 
@@ -123,7 +147,7 @@
               <li><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Earn points and reach milestones</li>
               <li><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Download your volunteer history</li>
             </ul>
-            <a class="btn btn-secondary btn-block" href="signup.html?role=volunteer">Join as a volunteer</a>
+            <a class="btn btn-secondary btn-block" href="signup.html?role=volunteer" data-guest>Join as a volunteer</a>
           </article>
 
           <article class="audience-card">
@@ -135,7 +159,7 @@
               <li><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Check people in with a QR code</li>
               <li><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Create reports for funders</li>
             </ul>
-            <a class="btn btn-navy btn-block" href="signup.html?role=nonprofit">Register your organization</a>
+            <a class="btn btn-navy btn-block" href="signup.html?role=nonprofit" data-guest>Register your organization</a>
           </article>
 
           <article class="audience-card">
@@ -147,14 +171,14 @@
               <li><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Follow results across programs</li>
               <li><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Download reports for your team</li>
             </ul>
-            <a class="btn btn-secondary btn-block" href="signup.html?role=sponsor">Become a sponsor</a>
+            <a class="btn btn-secondary btn-block" href="signup.html?role=sponsor" data-guest>Become a sponsor</a>
           </article>
         </div>
       </div>
     </section>
 
     <!-- CALL TO ACTION -->
-    <section class="section section-alt">
+    <section class="section section-alt" data-guest>
       <div class="container">
         <div class="cta-band">
           <h2>Ready to get started?</h2>
@@ -179,5 +203,31 @@
       </nav>
     </div>
   </footer>
+
+  <script>
+    /* Signed in: swap "Log in" and "Sign up" (data-guest) for a link to the person's own page
+       (data-member). This page is a static file, so it asks the server who is here. */
+    (function () {
+      function update() {
+        fetch('/api/home-link', { cache: 'no-store' })
+          .then(function (res) { return res.ok ? res.json() : { home: null }; })
+          .then(function (data) {
+            var signedIn = Boolean(data.home);
+            document.querySelectorAll('[data-guest]').forEach(function (el) { el.hidden = signedIn; });
+            document.querySelectorAll('[data-member]').forEach(function (el) {
+              el.hidden = !signedIn;
+              if (signedIn) {
+                el.href = data.home;
+                el.textContent = data.home === '/dashboard' ? 'My dashboard' : 'My account';
+              }
+            });
+          })
+          .catch(function () { /* offline: leave the page as it is */ });
+      }
+      update();
+      // Coming back with the browser's Back button can show an old copy (e.g. after logging out).
+      window.addEventListener('pageshow', function (e) { if (e.persisted) update(); });
+    })();
+  </script>
 </body>
 </html>

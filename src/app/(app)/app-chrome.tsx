@@ -1,3 +1,4 @@
+import Image from "next/image";
 import Link from "next/link";
 import { Suspense } from "react";
 import { signOut } from "@/lib/auth/actions";
@@ -18,14 +19,9 @@ export function AppPage({ children }: { children: React.ReactNode }) {
           {/* Straight to the front page, not "/": "/" sends signed-in people to their own page.
               landing.html is a static file, so this is a plain <a> instead of <Link>. */}
           <a className="logo" href="/landing.html" aria-label="Medwell PACE home">
-            <span className="logo-mark">
-              <Icon>
-                <path d="M20.8 5.6a5 5 0 0 0-7.1 0L12 7.3l-1.7-1.7a5 5 0 0 0-7.1 7.1L12 21.5l8.8-8.8a5 5 0 0 0 0-7.1z" />
-              </Icon>
-            </span>
-            <span>
-              Medwell <span className="logo-pace">PACE</span>
-            </span>
+            {/* unoptimized: the same file landing.html uses, so it is downloaded only once. */}
+            <Image className="logo-img" src="/medwell-logo.png" alt="" width={600} height={216} loading="eager" unoptimized />
+            <span className="logo-pace">PACE</span>
           </a>
           <nav className="header-actions" aria-label="Account">
             <Suspense fallback={null}>
