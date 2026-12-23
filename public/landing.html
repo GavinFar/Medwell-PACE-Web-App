@@ -20,8 +20,9 @@
         <span>Medwell <span class="logo-pace">PACE</span></span>
       </a>
       <nav class="header-actions" aria-label="Account">
-        <a class="btn btn-secondary btn-small" href="login.html">Log in</a>
-        <a class="btn btn-primary btn-small" href="signup.html">Sign up</a>
+        <a class="btn btn-secondary btn-small" href="login.html" data-guest>Log in</a>
+        <a class="btn btn-primary btn-small" href="signup.html" data-guest>Sign up</a>
+        <a class="btn btn-primary btn-small" href="/account" data-member hidden>My account</a>
       </nav>
     </div>
   </header>
@@ -36,7 +37,8 @@
           <p class="lead">PACE keeps a record of the time you give at community health events. Volunteers get credit, nonprofits can show their reach, and sponsors can see the difference they make.</p>
 
           <div class="hero-actions">
-            <a class="btn btn-primary" href="signup.html">
+            <a class="btn btn-primary" href="/account" data-member hidden>My account</a>
+            <a class="btn btn-primary" href="signup.html" data-guest>
               Create an account
               <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 5l7 7-7 7"/></svg>
             </a>
@@ -123,7 +125,7 @@
               <li><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Earn points and reach milestones</li>
               <li><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Download your volunteer history</li>
             </ul>
-            <a class="btn btn-secondary btn-block" href="signup.html?role=volunteer">Join as a volunteer</a>
+            <a class="btn btn-secondary btn-block" href="signup.html?role=volunteer" data-guest>Join as a volunteer</a>
           </article>
 
           <article class="audience-card">
@@ -135,7 +137,7 @@
               <li><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Check people in with a QR code</li>
               <li><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Create reports for funders</li>
             </ul>
-            <a class="btn btn-navy btn-block" href="signup.html?role=nonprofit">Register your organization</a>
+            <a class="btn btn-navy btn-block" href="signup.html?role=nonprofit" data-guest>Register your organization</a>
           </article>
 
           <article class="audience-card">
@@ -147,14 +149,14 @@
               <li><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Follow results across programs</li>
               <li><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Download reports for your team</li>
             </ul>
-            <a class="btn btn-secondary btn-block" href="signup.html?role=sponsor">Become a sponsor</a>
+            <a class="btn btn-secondary btn-block" href="signup.html?role=sponsor" data-guest>Become a sponsor</a>
           </article>
         </div>
       </div>
     </section>
 
     <!-- CALL TO ACTION -->
-    <section class="section section-alt">
+    <section class="section section-alt" data-guest>
       <div class="container">
         <div class="cta-band">
           <h2>Ready to get started?</h2>
@@ -179,5 +181,31 @@
       </nav>
     </div>
   </footer>
+
+  <script>
+    /* Signed in: swap "Log in" and "Sign up" (data-guest) for a link to the person's own page
+       (data-member). This page is a static file, so it asks the server who is here. */
+    (function () {
+      function update() {
+        fetch('/api/home-link', { cache: 'no-store' })
+          .then(function (res) { return res.ok ? res.json() : { home: null }; })
+          .then(function (data) {
+            var signedIn = Boolean(data.home);
+            document.querySelectorAll('[data-guest]').forEach(function (el) { el.hidden = signedIn; });
+            document.querySelectorAll('[data-member]').forEach(function (el) {
+              el.hidden = !signedIn;
+              if (signedIn) {
+                el.href = data.home;
+                el.textContent = data.home === '/dashboard' ? 'My dashboard' : 'My account';
+              }
+            });
+          })
+          .catch(function () { /* offline: leave the page as it is */ });
+      }
+      update();
+      // Coming back with the browser's Back button can show an old copy (e.g. after logging out).
+      window.addEventListener('pageshow', function (e) { if (e.persisted) update(); });
+    })();
+  </script>
 </body>
 </html>
