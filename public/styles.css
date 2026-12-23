@@ -113,6 +113,7 @@ a:hover { color: var(--red); }
   display: grid; place-items: center;
 }
 .logo-mark .icon { width: 22px; height: 22px; }
+.logo-img { width: auto; height: 44px; flex-shrink: 0; }
 .logo-pace { color: var(--red); }
 
 .header-actions { display: flex; align-items: center; gap: .75rem; }
@@ -390,6 +391,16 @@ legend {
 }
 .demo-points strong { font-family: var(--font-head); font-size: 1.625rem; color: var(--red); }
 
+/* Text for screen readers only */
+.sr-only { position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip-path: inset(50%); white-space: nowrap; border: 0; }
+
+/* The four PACE pillars, at the bottom of the hero */
+.pillars { list-style: none; margin: 3.5rem 0 0; padding: 0; display: grid; grid-template-columns: repeat(4, 1fr); gap: 1.5rem; }
+.pillar { background: var(--surface); border: 1px solid var(--tint-3); border-radius: var(--radius-lg); padding: 1.5rem; }
+.pillar h3 { margin-bottom: .4rem; }
+.pillar p { margin: 0; color: var(--muted); font-size: 1rem; }
+.pillar-initial { color: var(--red); }
+
 .section { padding: 4.5rem 0; }
 .section-alt { background: var(--surface); }
 .section-head { max-width: 680px; margin: 0 auto 3rem; text-align: center; }
@@ -447,6 +458,7 @@ legend {
 
 /* ---------- Responsive ---------- */
 @media (max-width: 960px) {
+  .pillars { grid-template-columns: repeat(2, 1fr); }
   .hero-grid { grid-template-columns: 1fr; gap: 3rem; }
   .steps { grid-template-columns: repeat(2, 1fr); }
   .audience { grid-template-columns: 1fr; max-width: 560px; margin: 0 auto; }
@@ -460,6 +472,7 @@ legend {
   .grid-2 { grid-template-columns: 1fr; }
 }
 @media (max-width: 600px) {
+  .pillars { grid-template-columns: 1fr; gap: 1rem; margin-top: 2.5rem; }
   .card { padding: 1.75rem 1.25rem; }
   .auth-main { padding: 1.5rem 1rem 3rem; }
   .hero { padding: 3rem 0; }
@@ -472,9 +485,15 @@ legend {
 @media (max-width: 440px) {
   .logo { font-size: 1.125rem; gap: .45rem; }
   .logo-mark { width: 34px; height: 34px; }
+  .logo-img { height: 34px; }
   .header-actions { gap: .4rem; }
   .header-actions .btn-small { padding: 0 .85rem; }
   .back-link .back-text-long { display: none; }
   .code-inputs { gap: .4rem; }
   .code-inputs input { width: 44px; height: 58px; font-size: 1.5rem; }
+}
+
+/* Small phones: keep "Sign up" inside the page margin */
+@media (max-width: 400px) {
+  .header-actions .btn-small { padding: 0 .55rem; }
 }
