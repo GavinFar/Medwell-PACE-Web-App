@@ -44,13 +44,23 @@ export function AuthPage({
                 </span>
               </Link>
             </span>
-          ) : (
-            <Link className="back-link" href={back === "home" ? "/" : "/login"}>
+          ) : back === "home" ? (
+            // The front page, for the same reason as the logo above.
+            <a className="back-link" href="/landing.html">
               <Icon>
                 <path d="M19 12H5M11 5l-7 7 7 7" />
               </Icon>
               <span>
-                Back<span className="back-text-long">{back === "home" ? " to home" : " to log in"}</span>
+                Back<span className="back-text-long"> to home</span>
+              </span>
+            </a>
+          ) : (
+            <Link className="back-link" href="/login">
+              <Icon>
+                <path d="M19 12H5M11 5l-7 7 7 7" />
+              </Icon>
+              <span>
+                Back<span className="back-text-long"> to log in</span>
               </span>
             </Link>
           )}
