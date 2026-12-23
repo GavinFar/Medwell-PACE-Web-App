@@ -20,7 +20,9 @@ export function AuthPage({
 
       <header className="site-header">
         <div className="container">
-          <Link className="logo" href="/" aria-label="Medwell PACE home">
+          {/* Straight to the front page, not "/": "/" sends signed-in people to their own page.
+              landing.html is a static file, so this is a plain <a> instead of <Link>. */}
+          <a className="logo" href="/landing.html" aria-label="Medwell PACE home">
             <span className="logo-mark">
               <Icon>
                 <path d="M20.8 5.6a5 5 0 0 0-7.1 0L12 7.3l-1.7-1.7a5 5 0 0 0-7.1 7.1L12 21.5l8.8-8.8a5 5 0 0 0 0-7.1z" />
@@ -29,7 +31,7 @@ export function AuthPage({
             <span>
               Medwell <span className="logo-pace">PACE</span>
             </span>
-          </Link>
+          </a>
           {back === "organizer" ? (
             <span className="header-links">
               <span className="back-link">Organizer view</span>
@@ -42,13 +44,23 @@ export function AuthPage({
                 </span>
               </Link>
             </span>
-          ) : (
-            <Link className="back-link" href={back === "home" ? "/" : "/login"}>
+          ) : back === "home" ? (
+            // The front page, for the same reason as the logo above.
+            <a className="back-link" href="/landing.html">
               <Icon>
                 <path d="M19 12H5M11 5l-7 7 7 7" />
               </Icon>
               <span>
-                Back<span className="back-text-long">{back === "home" ? " to home" : " to log in"}</span>
+                Back<span className="back-text-long"> to home</span>
+              </span>
+            </a>
+          ) : (
+            <Link className="back-link" href="/login">
+              <Icon>
+                <path d="M19 12H5M11 5l-7 7 7 7" />
+              </Icon>
+              <span>
+                Back<span className="back-text-long"> to log in</span>
               </span>
             </Link>
           )}
